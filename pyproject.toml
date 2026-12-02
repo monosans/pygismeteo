@@ -42,7 +42,7 @@ urls.repository = "https://github.com/monosans/pygismeteo"
 dependencies = [
   "httpx2>=2.0.0",
   "pydantic>=2.5",
-  "pygismeteo-base>=6.0.1,<7",
+  "pygismeteo-base>=6.0.10,<7",
 ]
 dynamic = ["version"]
 

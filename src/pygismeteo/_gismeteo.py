@@ -1,17 +1,19 @@
 from __future__ import annotations
 
-from typing import Final, Self, final
+from typing import TYPE_CHECKING, Final, Self, final
 
 from httpx2 import Client
 from pydantic import AnyHttpUrl, validate_call
 from pygismeteo_base.types import Lang
 
-from pygismeteo._endpoints.current import Current
-from pygismeteo._endpoints.search import Search
-from pygismeteo._endpoints.step3 import Step3
-from pygismeteo._endpoints.step6 import Step6
-from pygismeteo._endpoints.step24 import Step24
 from pygismeteo._http import HttpxClient
+
+if TYPE_CHECKING:
+    from pygismeteo._endpoints.current import Current
+    from pygismeteo._endpoints.search import Search
+    from pygismeteo._endpoints.step3 import Step3
+    from pygismeteo._endpoints.step6 import Step6
+    from pygismeteo._endpoints.step24 import Step24
 
 
 @final
@@ -29,7 +31,7 @@ class Gismeteo:
         ```
     """
 
-    __slots__ = ("_current", "_search", "_session", "_step3", "_step6", "_step24")
+    __slots__ = ("_session",)
 
     @validate_call(config={"arbitrary_types_allowed": True})
     def __init__(
@@ -57,36 +59,41 @@ class Gismeteo:
         self._session: Final = HttpxClient(
             token=token, base_url=base_url, lang=lang, session=session
         )
-        self._current: Final = Current(self._session)
-        self._search: Final = Search(self._session)
-        self._step3: Final = Step3(self._session)
-        self._step6: Final = Step6(self._session)
-        self._step24: Final = Step24(self._session)
 
     @property
     def current(self) -> Current:
         """Текущая погода."""
-        return self._current
+        from pygismeteo._endpoints.current import Current  # noqa: PLC0415
+
+        return Current(self._session)
 
     @property
     def search(self) -> Search:
         """Поиск географических объектов."""
-        return self._search
+        from pygismeteo._endpoints.search import Search  # noqa: PLC0415
+
+        return Search(self._session)
 
     @property
     def step3(self) -> Step3:
         """Прогноз с шагом 3 часа."""
-        return self._step3
+        from pygismeteo._endpoints.step3 import Step3  # noqa: PLC0415
+
+        return Step3(self._session)
 
     @property
     def step6(self) -> Step6:
         """Прогноз с шагом 6 часов."""
-        return self._step6
+        from pygismeteo._endpoints.step6 import Step6  # noqa: PLC0415
+
+        return Step6(self._session)
 
     @property
     def step24(self) -> Step24:
         """Прогноз с шагом 24 часа."""
-        return self._step24
+        from pygismeteo._endpoints.step24 import Step24  # noqa: PLC0415
+
+        return Step24(self._session)
 
     @property
     def token(self) -> str:

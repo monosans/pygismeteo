@@ -2,8 +2,13 @@ from __future__ import annotations
 
 from ipaddress import IPv4Address
 
-from pygismeteo_base import models, responses, types
-from pygismeteo_base.endpoints.search import SearchBase
+from pygismeteo_base import models, types
+from pygismeteo_base.endpoints.search import (
+    SearchBase,
+    response_by_coordinates,
+    response_by_ip,
+    response_by_query,
+)
 
 from pygismeteo._http import HttpxClient
 
@@ -32,7 +37,7 @@ class Search(SearchBase[HttpxClient]):
         url, params = self._get_params_by_coordinates(
             latitude=latitude, longitude=longitude, limit=limit
         )
-        return responses.search_by_coordinates.validate_json(
+        return response_by_coordinates.validate_json(
             self._session.get_response(url, params=params)
         )["response"]
 
@@ -51,7 +56,7 @@ class Search(SearchBase[HttpxClient]):
             ```
         """
         url, params = self._get_params_by_ip(ip)
-        return responses.search_by_ip.validate_json(self._session.get_response(url, params=params))[
+        return response_by_ip.validate_json(self._session.get_response(url, params=params))[
             "response"
         ]
 
@@ -71,6 +76,6 @@ class Search(SearchBase[HttpxClient]):
             ```
         """
         url, params = self._get_params_by_query(query)
-        return responses.search_by_query.validate_json(
-            self._session.get_response(url, params=params)
-        )["response"]["items"]
+        return response_by_query.validate_json(self._session.get_response(url, params=params))[
+            "response"
+        ]["items"]

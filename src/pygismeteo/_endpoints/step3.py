@@ -1,7 +1,7 @@
 from __future__ import annotations
 
-from pygismeteo_base import models, responses, types
-from pygismeteo_base.endpoints.step3 import Step3Base
+from pygismeteo_base import models, types
+from pygismeteo_base.endpoints.step3 import Step3Base, response
 
 from pygismeteo._http import HttpxClient
 
@@ -49,6 +49,4 @@ class Step3(Step3Base[HttpxClient]):
         return self._get_result(url, params=params)
 
     def _get_result(self, url: str, /, *, params: types.Params) -> models.step3.Model:
-        return responses.step3.validate_json(self._session.get_response(url, params=params))[
-            "response"
-        ]
+        return response.validate_json(self._session.get_response(url, params=params))["response"]
